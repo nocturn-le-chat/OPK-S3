@@ -18,11 +18,11 @@ int checkout(void* array, int arr_len, size_t size, bool (*comparator)(void*, vo
 }
 
 void stand_test() {
-    int    in_mass[] = {8, 8, 2, 7, 3, 3, 1};
+    int    in_mass[] = {8, 8, 2, 7, 3, 3, 1, 4};
     float  fl_mass[] = {1.9, 213.4, 0.1, 53.4, 12.6, 65.1, 41.2};
     double db_mass[] = {312.422, 23.71, 621.666, 815.42, 0.01, 4371.64, 3147.352};
 
-    heap_sort(in_mass, 7, sizeof*in_mass, int_comp);
+    heap_sort(in_mass, 8, sizeof*in_mass, int_comp);
     assert(checkout(in_mass, 7, sizeof*in_mass, int_comp)==0);
 
     heap_sort(fl_mass, 7, sizeof*fl_mass, flo_comp);
