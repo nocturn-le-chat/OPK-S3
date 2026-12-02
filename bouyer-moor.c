@@ -11,7 +11,7 @@ bool compare(char* first, char* second, int len) {
 
 int search(char symbol, char* string, int str_len) {
     for (int index= str_len-1; index>=0; index--) {
-        if (string[index]==symbol) {return index;}
+        if (string[index]==symbol) {return str_len-index;}
     }
     return -1;
 }
@@ -37,18 +37,19 @@ int bouyer_moor(char* needle, char* haystack, int needlen)
         }
     }
 // Проход по тексту //
-    int head_index = 0;
-    for (int nd_char= needlen; nd_char>=0; nd_char--) {
-        char hay = haystack[head_index+nd_char];
-        char ned = needle[nd_char];
-        //Первая эвристика//
-        if (hay!=ned) {
-            int shift = needlen - search(hay, needle, needlen);
-            head_index += shift;
+    int start = 0; int shift;
+    for (int index= needlen-1; index>=0; index--) {
+        if (haystack[start+index] != needle[index]) {
+            if (index==needlen-1) {
+                shift = (needlen-1) - search(haystack[start+index], needle, needlen);
+                start += shift;
+                break;
+            }
+            else {
+                shift = shift_table[index];
+                start += shift;
+                break;
+            }
         }
-        //Вторая эвристика//
-        else {}
-    }
-
     return -1;
 }
