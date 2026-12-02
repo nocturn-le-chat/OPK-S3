@@ -3,14 +3,14 @@
 
 bool compare(char* first, char* second, int len) {
     bool flag = true;
-    for (int index=len-1; index>=0; index--) {
+    for (int index=0; index<len; index++) {
         if (first[index]!=second[index]) {flag = false; break;}
     }
     return flag;
 }
 
-int search(char symbol, char* string, int len) {
-    for (int index= len-1; index>=0; index--) {
+int search(char symbol, char* string, int str_len) {
+    for (int index= str_len-1; index>=0; index--) {
         if (string[index]==symbol) {return index;}
     }
     return -1;
@@ -21,14 +21,14 @@ int bouyer_moor(char* needle, char* haystack, int needlen)
 // Составление таблицы сдвигов //
     needlen = needlen-1;
     int shift_table[needlen];
-    shift_table[needlen] = 1;
+    shift_table[needlen-1] = 1;
 
     // Первый проход по шаблону //
-    for (int sufflen= 2; sufflen<needlen-1; sufflen) {
-        if (compare(&needle[0], &needle[needlen-1-sufflen], sufflen)) {
-            shift_table[needlen-1-sufflen] = needlen - sufflen; 
+    for (int suff_len = 1; suff_len<needlen; suff_len++) {
+        if (compare(&needle[0], &needle[needlen-suff_len], suff_len)) {
+            shift_table[needlen-(suff_len+1)] = needlen - suff_len; 
         }
-        else {shift_table[needlen-1-sufflen] = 0;}
+        else {shift_table[needlen-(suff_len+1)] = 0;}
     }
     // Второй проход по шаблону //
     for (int index = needlen-2; index>=0; index--) {
@@ -43,9 +43,11 @@ int bouyer_moor(char* needle, char* haystack, int needlen)
         char ned = needle[nd_char];
         //Первая эвристика//
         if (hay!=ned) {
-            if (search(hay, ned, nd_char)!=-1) {head_index += search(hay, ned, nd_char);}
-            else {head_index += nd_char;}
-        }   
+            int shift = needlen - search(hay, needle, needlen);
+            head_index += shift;
+        }
+        //Вторая эвристика//
+        else {}
     }
 
     return -1;
