@@ -11,13 +11,17 @@ bool compare(char* first, char* second, int len) {
 
 int search(char symbol, char* string, int str_len) {
     for (int index= str_len-1; index>=0; index--) {
-        if (string[index]==symbol) {return str_len-index;}
+        if (string[index]==symbol) {return index;}
     }
     return -1;
 }
 
-int bouyer_moor(char* needle, char* haystack, int needlen)
+int bouyer_moor(char* needle, char* haystack, int needlen, int hayvolume)
 {
+// Проверки на крайности //
+    if (needlen>hayvolume) {return -1;}
+    else if (*needle==*haystack) {return 0;}
+
 // Составление таблицы сдвигов //
     needlen = needlen-1;
     int shift_table[needlen];
@@ -37,19 +41,26 @@ int bouyer_moor(char* needle, char* haystack, int needlen)
         }
     }
 // Проход по тексту //
+    int track = -1; bool found;
     int start = 0; int shift;
-    for (int index= needlen-1; index>=0; index--) {
-        if (haystack[start+index] != needle[index]) {
-            if (index==needlen-1) {
-                shift = (needlen-1) - search(haystack[start+index], needle, needlen);
-                start += shift;
-                break;
-            }
-            else {
-                shift = shift_table[index];
-                start += shift;
-                break;
+    while((track == -1)&&!start<(hayvolume-needlen)) {
+        found = true;
+        for (int index= needlen-1; index>=0; index--) {
+            if (haystack[start+index] != needle[index]) {
+                found = false;
+                if (index==needlen-1) {
+                    shift = needlen-1 - search(haystack[start+index], needle, needlen);
+                    start += shift;
+                    break;
+                }
+                else {
+                    shift = shift_table[index];
+                    start += shift;
+                    break;
+                }
             }
         }
-    return -1;
+        if (found) {track = start;}
+    }
+    return track;
 }
