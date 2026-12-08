@@ -9,14 +9,14 @@ vector add(vector a, vector b);
 
 vector sub(vector a, vector b);
 
-vector normalise(vector* vector);
+vector mul(vector* vect, int scalar);
 
-char* to_str(vector* vector);
+vector normalise(vector* vect);
 
-void mul(vector* vector, int scalar);
+char* to_str(vector* vect);
 
 int dot(vector* a, vector* b);
 
 int cross(vector* a, vector* b);
 
-int length(vector* vector);
+int length(vector* vect);

@@ -10,22 +10,24 @@ vector create(int x, int y) {
     return vector;
 }
 vector add(vector a, vector b) {
-    vector vector;
-    vector.x = a.x + b.x;
-    vector.y = a.y + b.y;
-    return vector;
+    vector summary;
+    summary.x = a.x + b.x;
+    summary.y = a.y + b.y;
+    return summary;
 }
 
 vector sub(vector a, vector b) {
-    vector vector;
-    vector.x = a.x - b.x;
-    vector.y = a.y - b.y;
-    return vector;
+    vector subbary;
+    subbary.x = a.x - b.x;
+    subbary.y = a.y - b.y;
+    return subbary;
 }
 
-void mul(vector* vector, int scalar) {
-    (*vector).x *= scalar;
-    (*vector).y *= scalar;
+vector mul(vector* vect, int scalar) {
+    vector scaled;
+    scaled.x = (*vect).x*scalar;
+    scaled.y = (*vect).y*scalar;
+    return scaled;
 }
 
 int dot(vector* a, vector* b) {
@@ -36,19 +38,21 @@ int cross(vector* a, vector* b) {
     return (*a).x*(*b).y - (*a).y+(*b).x;
 }
 
-int length(vector* vector) {
-    return (int)pow((pow((double)(*vector).x, 2) + pow((double)(*vector).x, 2)), 0.5);
+int length(vector* vect) {
+    return (int)pow((pow((double)(*vect).x, 2) + pow((double)(*vect).y, 2)), 0.5);
 }
 
-vector normalise(vector* vector) {
-    int len = length(vector);
-    (*vector).x = (*vector).x/len;
-    (*vector).y = (*vector).y/len; 
+vector normalise(vector* vect) {
+    vector normal;
+    int len = length(vect);
+    normal.x = (*vect).x/len;
+    normal.y = (*vect).y/len;
+    return normal;
 }
 
 char* to_str(vector* vector) {
-    char* template = "(0, 0)";
-    template[1] = (*vector).x;
-    template[4] = (*vector).y;
-    return template;
+    char* string = "(0, 0)";
+    string[1] = (*vector).x;
+    string[4] = (*vector).y;
+    return string;
 }
