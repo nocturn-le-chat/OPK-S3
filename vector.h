@@ -10,6 +10,10 @@ vector add(vector a, vector b);
 
 vector sub(vector a, vector b);
 
+vector normalise(vector* vector);
+
+char* to_str(vector* vector);
+
 void mul(vector* vector, int scalar);
 
 int dot(vector* a, vector* b);
@@ -17,7 +21,3 @@ int dot(vector* a, vector* b);
 int cross(vector* a, vector* b);
 
 int length(vector* vector);
-
-vector normalise(vector* vector);
-
-char* to_str(vector* vector);
