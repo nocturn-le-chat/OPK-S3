@@ -1,4 +1,4 @@
 #include <stdlib.h>
 
 
-typedef struct {int x; int y;} vector;
+typedef struct vector {int x; int y;} vector;
