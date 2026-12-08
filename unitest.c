@@ -23,10 +23,26 @@ int one_vec_test(vector* vect) {
     char* template = to_str(vect);
     assert((template[1]==(char)(*vect).x)&&(template[4]==(char)(*vect).y));
 
+    return 0;
 }
 
 int two_vec_test(vector* first, vector* second) {
+    vector output;
+    int parameter;
+    
+    output = add(first, second);
+    assert((output.x == (*first).x+(*second).x)&&(output.y == (*first).y+(*second).y));
 
+    output = sub(first, second);
+    assert((output.x == (*first).x-(*second).x)&&(output.y == (*first).y-(*second).y));
+
+    parameter = dot(first, second);
+    assert(parameter == (*first).x*(*second).x+(*first).y*(*second).y);
+
+    parameter = cross(first, second);
+    assert(parameter == (*first).x*(*second).y-(*first).y*(*second).x);
+
+    return 0;
 }
 
 int main()
@@ -37,4 +53,6 @@ int main()
     one_vec_test(vec_1);
     one_vec_test(vec_2);
     two_vec_test(vec_1, vec_2);
+
+    return 0;
 }
