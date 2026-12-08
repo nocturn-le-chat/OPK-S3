@@ -14,7 +14,7 @@ int one_vec_test(vector* vect) {
 
     parameter = length(vect);
     desirable = (int)pow((pow((double)(*vect).x, 2) + pow((double)(*vect).y, 2)), 0.5);
-    assert(parameter = desirable);
+    assert(parameter == desirable);
 
     output = normalise(vect);
     expect = create((*vect).x/length(vect), (*vect).y/length(vect));
