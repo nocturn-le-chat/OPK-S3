@@ -52,7 +52,7 @@ vector normalise(vector* vect) {
 
 char* to_str(vector* vector) {
     char* string = "(0, 0)";
-    string[1] = (*vector).x;
-    string[4] = (*vector).y;
+    string[1] = (char)(*vector).x;
+    string[4] = (char)(*vector).y;
     return string;
 }
