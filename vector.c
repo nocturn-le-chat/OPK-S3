@@ -9,17 +9,17 @@ vector create(int x, int y) {
     vector.y = y;
     return vector;
 }
-vector add(vector a, vector b) {
+vector add(vector* a, vector* b) {
     vector summary;
-    summary.x = a.x + b.x;
-    summary.y = a.y + b.y;
+    summary.x = (*a).x + (*b).x;
+    summary.y = (*a).y + (*b).y;
     return summary;
 }
 
-vector sub(vector a, vector b) {
+vector sub(vector* a, vector* b) {
     vector subbary;
-    subbary.x = a.x - b.x;
-    subbary.y = a.y - b.y;
+    subbary.x = (*a).x - (*b).x;
+    subbary.y = (*a).y - (*b).y;
     return subbary;
 }
 

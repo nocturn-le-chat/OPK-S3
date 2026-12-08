@@ -5,9 +5,9 @@ typedef struct vector {int x; int y;} vector;
 
 vector create(int x, int y);
 
-vector add(vector a, vector b);
+vector add(vector* a, vector* b);
 
-vector sub(vector a, vector b);
+vector sub(vector* a, vector* b);
 
 vector mul(vector* vect, int scalar);
 
